@@ -1,0 +1,5 @@
+# name   type       options                      (boot order: receivers first)
+logs     container  component=efrafa ssh=no
+web1     container
+client   container
+bastion  container  component=bastion
