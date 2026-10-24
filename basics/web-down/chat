@@ -1,0 +1,7 @@
+# when  who   what  (see elahrairah docs/design.md, Chat)
+0       Sam   Is the website down for anyone else? Both the main site and the shop.
+30s     Sam   Marketing put the new shop page live this afternoon, if that helps.
+2m      Sam   Customers are ringing. Can we have it back quickly, please?
+fail    Sam   Still down here, I'm afraid.
+fail    Sam   Nope, still nothing.
+pass    Sam   Both back! Thank you.

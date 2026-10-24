@@ -1,0 +1,17 @@
+From: Sam <sam@example.com>
+Subject: Welcome aboard!
+
+Hi, and welcome!
+
+We're a small online business: a website with a shop on it, and not much else. You're our first proper ops person. Until now it's been me and whoever was nearest the server.
+
+What we've got:
+
+- web1, our web server (nginx): the main site and, since this week, the shop.
+- client, a desktop on the office network, so you can see what our customers see.
+- logs, the log box. The security people bought it; it collects everyone's logs. Don't ask me how it works.
+- bastion, where you are now. You can ssh to everything from here.
+
+Notes are in /srv/wiki. Have a look round, and shout in chat if anything breaks.
+
+Sam
