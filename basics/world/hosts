@@ -3,3 +3,5 @@ logs     container  component=efrafa ssh=no
 web1     container
 client   container
 bastion  container  component=bastion
+# The rack's power strip. Its labels are older than the client.
+pdu1     container  component=pdu ssh=no PDU_OUTLETS=web1,client PDU_LABELS=web1,old_mail expose=80:PDU

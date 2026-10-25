@@ -10,6 +10,7 @@ What we've got:
 - web1, our web server (nginx): the main site and, since this week, the shop.
 - client, a desktop on the office network, so you can see what our customers see.
 - logs, the log box. The security people bought it; it collects everyone's logs. Don't ask me how it works.
+- pdu1, the power strip in the rack. Handy when something needs a proper kick.
 - bastion, where you are now. You can ssh to everything from here.
 
 Notes are in /srv/wiki. Have a look round, and shout in chat if anything breaks.
