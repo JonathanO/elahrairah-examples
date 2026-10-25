@@ -5,3 +5,5 @@ client   container
 bastion  container  component=bastion
 # The rack's power strip. Its labels are older than the client.
 pdu1     container  component=pdu ssh=no PDU_OUTLETS=web1,client PDU_LABELS=web1,old_mail expose=80:PDU
+# The cloud account the shop's servers are "in".
+cloud    container  component=cloud ssh=no CLOUD_INSTANCES=web1,client CLOUD_CONSOLE=available expose=80:Cloud_console
