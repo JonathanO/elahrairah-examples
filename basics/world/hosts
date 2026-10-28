@@ -1,13 +1,14 @@
-# name   type       options                      (boot order: receivers first)
+# name   type       options                      (boot order: receivers first; boot=with-previous starts a
+#                                                 host with the one above, where the order doesn't matter)
 logs     container  component=efrafa ssh=no
 web1     container
-client   container
-bastion  container  component=bastion
+client   container  boot=with-previous
+bastion  container  boot=with-previous component=bastion
 # The rack's power strip. Its labels are older than the client.
-pdu1     container  component=pdu ssh=no PDU_OUTLETS=web1,client PDU_LABELS=web1,old_mail expose=80:PDU
+pdu1     container  boot=with-previous component=pdu ssh=no PDU_OUTLETS=web1,client PDU_LABELS=web1,old_mail expose=80:PDU
 # The cloud account the shop's servers are "in".
-cloud    container  component=cloud ssh=no CLOUD_INSTANCES=web1,client,node1 CLOUD_CONSOLE=available CLOUD_K8S=kube1 expose=80:Cloud_console
+cloud    container  boot=with-previous component=cloud ssh=no CLOUD_INSTANCES=web1,client,node1 CLOUD_CONSOLE=available CLOUD_K8S=kube1 expose=80:Cloud_console
 # Kubernetes, only in the standard world (warren up basics standard): a managed control plane (the cloud's,
 # shown in its console) and a worker.
-kube1    vm         tier=standard cpu=2 memory=1536MiB component=k8s K8S_ROLE=control-plane K8S_MANAGED=yes ssh=no
-node1    vm         tier=standard cpu=2 memory=768MiB component=k8s K8S_ROLE=worker K8S_CONTROL_PLANE=kube1
+kube1    vm         tier=standard boot=with-previous cpu=2 memory=1536MiB component=k8s K8S_ROLE=control-plane K8S_MANAGED=yes ssh=no
+node1    vm         tier=standard boot=with-previous cpu=2 memory=768MiB component=k8s K8S_ROLE=worker K8S_CONTROL_PLANE=kube1
