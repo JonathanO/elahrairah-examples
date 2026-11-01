@@ -1,0 +1,8 @@
+# when  who   what  (see elahrairah docs/design.md, Chat)
+0       Sam   The website's gone again. Not even an error page this time.
+40s     Sam   Pat rebooted web1 from the power strip this morning to finish some updates, if that's any help.
+3m      Sam   Orders are piling up. Can you have a look?
+fail    Sam   Still nothing here.
+fail    Sam   Nope, still down.
+back    Sam   It's back! What was it?
+pass    Sam   Brilliant, thanks. I'll have a word with Pat about that power strip.

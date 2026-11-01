@@ -7,7 +7,7 @@ We're Thistledown Seeds: heritage vegetable seeds by post. A website with a shop
 
 What we've got:
 
-- web1, our web server (nginx): the main site, http://www.example/, and since this week the shop, http://shop.example/.
+- web1, our web server (nginx): the main site, http://www.example/, and soon the shop, http://shop.example/. Marketing are building it.
 - client, a desktop on the office network, so you can see what our customers see.
 - logs, the log box. The security people bought it; it collects everyone's logs. Don't ask me how it works.
 - pdu1, the power strip in the rack. Handy when something needs a proper kick.
