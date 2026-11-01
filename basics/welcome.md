@@ -13,6 +13,6 @@ What we've got:
 - pdu1, the power strip in the rack. Handy when something needs a proper kick.
 - bastion, where you are now. You can ssh to everything from here.
 
-Notes are in /srv/wiki. Have a look round, and shout in chat if anything breaks.
+Notes are on the wiki, http://wiki/ (on the bastion they're in /srv/wiki too). Have a look round, and shout in chat if anything breaks.
 
 Sam
