@@ -4,4 +4,5 @@
 2m      Sam   Customers are ringing. Can we have it back quickly, please?
 fail    Sam   Still down here, I'm afraid.
 fail    Sam   Nope, still nothing.
-pass    Sam   Both back! Thank you.
+back    Sam   Oh, both sites are back! Was that you?
+pass    Sam   Thanks for sorting it. I'll ask Marketing to test things before they go live.
