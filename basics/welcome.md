@@ -3,7 +3,7 @@ Subject: Welcome aboard!
 
 Hi, and welcome!
 
-We're a small online business: a website with a shop on it, and not much else. You're our first proper ops person. Until now it's been me and whoever was nearest the server.
+We're Thistledown Seeds: heritage vegetable seeds by post. A website with a shop on it, and not much else. You're our first proper ops person. Until now it's been me and whoever was nearest the server.
 
 What we've got:
 

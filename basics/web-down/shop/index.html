@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | Thistledown Seeds</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #2f2a1f; background: #f7f3e8; }
+  header { background: #3f5d36; color: #f7f3e8; }
+  .bar { max-width: 64rem; margin: auto; padding: .8rem 1.2rem; display: flex; align-items: center; gap: 1rem; }
+  .logo { font: bold 1.4rem Georgia, serif; color: #f7f3e8; text-decoration: none; }
+  .basket { margin-left: auto; background: #e8a33d; color: #2f2a1f; padding: .35rem .9rem; border-radius: 3px; font-weight: 600; }
+  .promo { background: #e8a33d; text-align: center; padding: .4rem; font-size: .95rem; }
+  main { max-width: 64rem; margin: auto; padding: 1.5rem 1.2rem 3rem; }
+  h1 { font-family: Georgia, serif; margin: 0 0 .2rem; }
+  .sub { color: #7a705c; margin: 0 0 1.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.2rem; }
+  .card { background: #fff; border: 1px solid #e3dccb; border-radius: 6px; padding: 1rem; display: flex; flex-direction: column; }
+  .pic { font-size: 3.2rem; text-align: center; background: #eef3e4; border-radius: 4px; padding: .8rem 0; margin-bottom: .7rem; }
+  .card h3 { margin: 0; font-family: Georgia, serif; }
+  .card p { margin: .3rem 0 .8rem; color: #5c5442; font-size: .92rem; flex: 1; }
+  .buy { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-weight: 700; font-size: 1.1rem; }
+  button { font: inherit; background: #3f5d36; color: #fff; border: 0; border-radius: 3px; padding: .4rem .8rem; cursor: pointer; }
+  button:hover { background: #2f4728; }
+  footer { text-align: center; color: #7a705c; font-size: .85rem; padding: 0 1rem 2rem; }
+  a { color: #3f5d36; }
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="http://www.example/">&#127793; Thistledown Seeds</a><span class="basket">Basket (<span id="n">0</span>)</span></div></header>
+<div class="promo">Free postage on orders over &pound;15 &middot; Packed by hand, posted Tuesdays and Fridays</div>
+<main>
+  <h1>The seed shop</h1>
+  <p class="sub">Heritage vegetables, open-pollinated, so you can save your own seed next year.</p>
+  <div class="grid">
+    <div class="card"><div class="pic">&#129365;</div><h3>Purple Haze carrot</h3><p>Purple outside, orange inside, sweet enough to eat in the garden. About 300 seeds.</p><div class="buy"><span class="price">&pound;2.49</span><button>Add to basket</button></div></div>
+    <div class="card"><div class="pic">&#127813;</div><h3>Black Krim tomato</h3><p>Dusky, smoky beefsteak from the Crimea. Needs a warm spot and a stout cane. 15 seeds.</p><div class="buy"><span class="price">&pound;2.99</span><button>Add to basket</button></div></div>
+    <div class="card"><div class="pic">&#129752;</div><h3>Dragon Tongue bean</h3><p>Flat, cream pods streaked with purple. Dwarf, so no poles needed. 40 seeds.</p><div class="buy"><span class="price">&pound;2.49</span><button>Add to basket</button></div></div>
+    <div class="card"><div class="pic">&#129388;</div><h3>Rainbow chard</h3><p>Stems in red, gold, pink and white. Pick leaves all winter. About 100 seeds.</p><div class="buy"><span class="price">&pound;1.99</span><button>Add to basket</button></div></div>
+    <div class="card"><div class="pic">&#129362;</div><h3>Lemon cucumber</h3><p>Round, yellow and never bitter. Grows happily outdoors in a sheltered bed. 10 seeds.</p><div class="buy"><span class="price">&pound;2.49</span><button>Add to basket</button></div></div>
+    <div class="card"><div class="pic">&#127792;</div><h3>Red Kuri squash</h3><p>Small onion-shaped squash with nutty flesh. Stores until spring. 8 seeds.</p><div class="buy"><span class="price">&pound;2.79</span><button>Add to basket</button></div></div>
+  </div>
+</main>
+<footer>&copy; Thistledown Seeds &middot; <a href="http://www.example/">Back to the main site</a></footer>
+<script>
+  for (const b of document.querySelectorAll('button')) b.onclick = () => {
+    document.getElementById('n').textContent = +document.getElementById('n').textContent + 1;
+    b.textContent = 'Added'; setTimeout(() => b.textContent = 'Add to basket', 1200);
+  };
+</script>
+</body>
+</html>
