@@ -7,7 +7,7 @@ We're a small online business: a website with a shop on it, and not much else. Y
 
 What we've got:
 
-- web1, our web server (nginx): the main site and, since this week, the shop.
+- web1, our web server (nginx): the main site, http://www.example/, and since this week the shop, http://shop.example/.
 - client, a desktop on the office network, so you can see what our customers see.
 - logs, the log box. The security people bought it; it collects everyone's logs. Don't ask me how it works.
 - pdu1, the power strip in the rack. Handy when something needs a proper kick.

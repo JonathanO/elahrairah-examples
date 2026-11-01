@@ -4,6 +4,8 @@ logs     container  component=efrafa ssh=no
 web1     container
 client   container  boot=with-previous
 bastion  container  boot=with-previous component=bastion
+# The company wiki (world/wiki), on the web.
+wiki     container  boot=with-previous component=wiki ssh=no expose=80:Wiki
 # The rack's power strip. Its labels are older than the client.
 pdu1     container  boot=with-previous component=pdu ssh=no PDU_OUTLETS=web1,client PDU_LABELS=web1,old_mail expose=80:PDU
 # The cloud account the shop's servers are "in".
