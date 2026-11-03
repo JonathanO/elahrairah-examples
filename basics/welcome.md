@@ -11,7 +11,7 @@ What we've got:
 - client, a desktop on the office network, so you can see what our customers see.
 - logs, the log box. The security people bought it; it collects everyone's logs. Don't ask me how it works.
 - pdu1, the power strip in the rack. Handy when something needs a proper kick.
-- bastion, where you are now. You can ssh to everything from here.
+- bastion, the machine you'll work from. You can ssh to everything from there.
 
 Notes are on the wiki, http://wiki/ (on the bastion they're in /srv/wiki too). Have a look round, and shout in chat if anything breaks.
 
