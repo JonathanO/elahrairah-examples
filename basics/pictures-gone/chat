@@ -1,0 +1,9 @@
+# when  who   what  (see elahrairah docs/design.md, Chat)
+0       Sam   The shop's pictures have all gone! Just empty boxes where the seed packets should be.
+40s     Sam   Marketing put the shop live this morning and it looked lovely. They swear they haven't touched it since.
+2m      Pat   Not me either. I've not been near web1 since I sorted its disk space out. Don't go turning my tidy-up off, mind: that disk fills up in a week without it.
+4m      Sam   Customers won't buy seeds they can't see. Can you get the pictures back?
+fail    Sam   Still empty boxes here, I'm afraid.
+fail    Sam   No, still no pictures.
+back    Sam   The pictures are back! Will they stay this time?
+pass    Sam   Lovely, thank you. I'll tell Marketing where the shop should live.

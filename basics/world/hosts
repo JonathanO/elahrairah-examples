@@ -1,6 +1,7 @@
 # name   type       options                      (boot order: receivers first; boot=with-previous starts a
 #                                                 host with the one above, where the order doesn't matter)
-logs     container  component=efrafa ssh=no
+# The log box, with its search page (Efrafa Insight) licensed.
+logs     container  component=efrafa ssh=no EFRAFA_SEARCH=on
 web1     container
 client   container  boot=with-previous
 bastion  container  boot=with-previous component=bastion

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Pat's tidy-up, hourly. web1's disk is tiny, and it filled up in the spring with half-finished uploads
+# and other people's junk in /var/tmp. Anything there a month old goes; each file is logged.
+find /var/tmp -xdev -type f -mtime +30 -print -delete 2>&1 | logger -t tidy

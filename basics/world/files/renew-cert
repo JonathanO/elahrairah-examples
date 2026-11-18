@@ -1,0 +1,14 @@
+#!/bin/sh
+# renew-cert: a fresh 30-day certificate for www.example from the Thistledown CA, then reload nginx.
+# Runs daily (renew-cert.timer). Pat, after the padlock went missing the first time.
+set -eu
+ca=/etc/thistledown-ca out=/etc/ssl/thistledown
+mkdir -p $out
+[ -f $out/www.example.key ] || openssl genrsa -out $out/www.example.key 2048 2>/dev/null
+tmp=$(mktemp -d); trap 'rm -rf $tmp' EXIT
+echo 'subjectAltName = DNS:www.example' > $tmp/ext
+openssl req -new -key $out/www.example.key -subj /CN=www.example -out $tmp/csr
+openssl x509 -req -in $tmp/csr -CA $ca/ca.crt -CAkey $ca/ca.key -days 30 -extfile $tmp/ext -out $tmp/crt 2>/dev/null
+mv $tmp/crt $out/www.example.crt
+logger -t renew-cert "renewed www.example, valid until $(openssl x509 -in $out/www.example.crt -noout -enddate | cut -d= -f2)"
+systemctl try-reload-or-restart nginx

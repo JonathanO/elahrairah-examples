@@ -1,0 +1,9 @@
+# when  who   what  (see elahrairah docs/design.md, Chat)
+0       Sam   The warehouse says the stock list won't load. They can't pick orders without it.
+40s     Sam   The developers put the new version out this morning, with the "reserved" column the warehouse asked for. They're at a conference today.
+3m      Sam   The warehouse need that reserved column, please: without it they promise customers seeds that are already spoken for.
+5m      Sam   And it mustn't show everything at zero when it restarts, like it did last month. The warehouse stopped picking for an hour.
+fail    Sam   Still not loading for them.
+fail    Sam   Nope, still nothing.
+back    Sam   The warehouse can see the stock list again!
+pass    Sam   Thanks! I'll tell the developers when they're back.

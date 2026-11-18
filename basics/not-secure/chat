@@ -1,0 +1,9 @@
+# when  who   what  (see elahrairah docs/design.md, Chat)
+0       Sam   A customer says our website has a big red "not secure" warning on it. Can you see that?
+40s     Sam   I get it too, on https://www.example/. The plain one works.
+2m      Pat   That's the padlock thing. Can't be the certificate: it renews itself every night, I made sure of that after last time. The log box says it renewed today.
+4m      Sam   People won't type their card details into a site that says it isn't secure.
+fail    Sam   Still the warning here.
+fail    Sam   Nope, still red.
+back    Sam   The padlock's back! Was it the certificate after all?
+pass    Pat   Huh. So it was renewing all along. Thanks, I'll write that down.
