@@ -44,6 +44,10 @@ CONF
     systemctl daemon-reload
     /usr/local/sbin/renew-cert
     systemctl enable -q nginx renew-cert.timer ;;
+  logs)
+    # Alert rules the security people asked Efrafa for. One is useful; the other fires whenever anyone uses sudo on web1.
+    printf 'name=web1 nginx failed\nmatch=Failed to start nginx\nhost=web1\ncount=1\nwindow=10m\n' > /etc/efrafa/alerts.d/nginx.rule
+    printf 'name=privileged access on web1\nmatch=sudo COMMAND\nhost=web1\ncount=1\nwindow=1h\n' > /etc/efrafa/alerts.d/sudo.rule ;;
   client)
     echo '*.* @@logs:514' > /etc/rsyslog.d/50-forward.conf  # everything to the log box too, keeping its own
     # Marketing's work on the new shop: the page, and photos of the seed packets taken in the autumn.
