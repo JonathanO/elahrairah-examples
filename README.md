@@ -1,8 +1,8 @@
 # elahrairah-examples
 
-Simple scenarios for [elahrairah](../elahrairah), to learn the format from. Not the exciting war stories.
+Simple scenarios for [elahrairah](https://github.com/JonathanO/elahrairah), to learn the format from. Not the exciting war stories.
 
-- `basics/`: a web server, a client and a bastion, with components from [elahrairah-library](../elahrairah-library): the Efrafa log box, a PDU, a cloud console and the wiki. `warren up basics standard` adds Kubernetes.
+- `basics/`: a web server, a client and a bastion, with components from [elahrairah-library](https://github.com/JonathanO/elahrairah-library): the Efrafa log box, a PDU, a cloud console and the wiki. `warren up basics standard` adds Kubernetes.
   - `web-down` (junior): the website is down after a config change. Shows every part of the format, including the optional `trigger` and `recovered`, and a known wrong fix in `solution/wrong/`.
   - `down-again` (junior): the website's gone again, and the host doesn't answer at all. Shows working through a library component, and a check that stops at its first failure when asked to (`WARREN_FAIL_FAST`).
   - `pictures-gone` (mid): the shop's pictures vanish. web1 keeps no logs of its own, so the log box (Efrafa Insight, its search page) is where the evidence is. Shows a check that brings time forward, and a constraint from the chat that the check enforces.
