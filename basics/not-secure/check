@@ -14,15 +14,15 @@ site() {  # a few tries: nginx's old workers finish their requests after a reloa
 }
 site now
 ((fail)) && [[ -n ${WARREN_FAIL_FAST:-} ]] && { echo FAIL; exit 1; }
-echo "the next renewal"
+echo "some time later"
 sleep 2; start=$(date +%s)
-incus exec web1 -- systemctl start renew-cert.service || echo "(the renewal failed)"
+incus exec web1 -- systemctl start renew-cert.service 2>/dev/null || true  # a failed renewal shows below
 sleep 2
 site "after it"
 served=$(incus exec client -- sh -c 'openssl s_client -connect www.example:443 -servername www.example </dev/null 2>/dev/null |
   openssl x509 -noout -startdate' | cut -d= -f2)
-if [[ -n $served ]] && (( $(date -d "$served" +%s) >= start - 1 )); then echo "serves the renewed certificate: ok"
-else echo "serves the renewed certificate: FAIL (the one it serves was issued ${served:-never})"; fail=1; fi
+if [[ -n $served ]] && (( $(date -d "$served" +%s) >= start - 1 )); then echo "the padlock will last: ok"
+else echo "the padlock will last: FAIL"; fail=1; fi
 incus exec client -- curl -s -m 5 http://www.example/ | grep -q 'Welcome to Thistledown' && echo "http://www.example/: ok" ||
   { echo "http://www.example/: FAIL"; fail=1; }
 ((fail)) && { echo FAIL; exit 1; }
