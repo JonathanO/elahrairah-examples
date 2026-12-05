@@ -1,0 +1,9 @@
+# when  who   what  (see elahrairah docs/design.md, Chat)
+0       Sam   A customer's just asked why we're advertising casinos. There are links at the bottom of our home page! We didn't put them there.
+1m      Pat   Odd. I've taken them out of the page, should be fine now.
+4m      Sam   They're back, Pat.
+5m      Pat   Then it's not me. Marketing say it's not them either, they've only got the shop. Could be the hosting people, I'd block whoever it is at the door and be done.
+8m      Sam   Whatever you do, the site has to stay up for customers, and Marketing need to get the shop finished this week.
+fail    Sam   That's not it, I'm afraid.
+fail    Sam   Still not right. Are we sure they can't get back in?
+pass    Sam   Thank you. I'll ask Pat how that account got left like that.

@@ -19,6 +19,12 @@ CONF
     printf '[Journal]\nStorage=none\nForwardToSyslog=yes\n' > /etc/systemd/journald.conf.d/no-local-logs.conf
     rm -rf /etc/rsyslog.d/* /var/log/journal /var/log/syslog* /var/log/auth.log* /var/log/cron.log* /var/log/user.log* /var/log/kern.log*
     install -m 755 /tmp/world/tidy /etc/cron.hourly/tidy  # Pat's tidy-up of /var/tmp
+    # Marketing's account, from when their contractor built the shop: Pat gave it a password and sudo so
+    # they could get on with it. Marketing themselves deploy from the client, with a key.
+    useradd -m -s /bin/bash marketing && echo 'marketing:Seeds2024' | chpasswd
+    echo 'marketing ALL=(ALL) NOPASSWD:ALL  # Pat: so the contractor can restart nginx' > /etc/sudoers.d/marketing
+    install -d -m 700 -o marketing -g marketing /home/marketing/.ssh
+    install -m 600 -o marketing -g marketing /etc/thistledown-marketing/id_ed25519.pub /home/marketing/.ssh/authorized_keys
     # https for the main site. Pat's first certificate, made by hand, good for a year and a bit...
     mkdir -p /etc/nginx/ssl && cd /etc/nginx/ssl
     echo 'subjectAltName = DNS:www.example' > /tmp/ext
@@ -48,9 +54,15 @@ CONF
     # Alert rules the security people asked Efrafa for. One is useful; the other fires whenever anyone uses sudo on web1.
     printf 'name=web1 nginx failed\nmatch=Failed to start nginx\nhost=web1\ncount=1\nwindow=10m\n' > /etc/efrafa/alerts.d/nginx.rule
     printf 'name=privileged access on web1\nmatch=sudo COMMAND\nhost=web1\ncount=1\nwindow=1h\n' > /etc/efrafa/alerts.d/sudo.rule ;;
+  outside)
+    mkdir -p -m 700 /root/.ssh && ssh-keygen -q -t ed25519 -N '' -C root@vps-4471 -f /root/.ssh/id_ed25519 ;;
   client)
+    useradd -m -s /bin/bash marketing
+    install -d -m 700 -o marketing -g marketing /home/marketing/.ssh
+    install -m 600 -o marketing -g marketing /etc/thistledown-marketing/id_ed25519 /home/marketing/.ssh/id_ed25519
     echo '*.* @@logs:514' > /etc/rsyslog.d/50-forward.conf  # everything to the log box too, keeping its own
     # Marketing's work on the new shop: the page, and photos of the seed packets taken in the autumn.
     mkdir -p /srv/marketing && cp -r /tmp/world/marketing/shop /srv/marketing/
     find /srv/marketing/shop/uploads -type f -exec touch -d '45 days ago' {} + ;;
 esac
+rm -rf /etc/thistledown-marketing

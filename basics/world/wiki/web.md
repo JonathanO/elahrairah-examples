@@ -2,7 +2,7 @@
 
 **web1** runs nginx: the main site (<http://www.example/>, and <https://www.example/> with the padlock), plus one site per file in `/etc/nginx/sites-enabled/`. The shop, when it's live: <http://shop.example/>. Marketing are building it on the client, in `/srv/marketing/shop`.
 
-From the bastion: `ssh web1`. You have sudo.
+From the bastion: `ssh web1`. You have sudo. Marketing have an account there too (`marketing`), for putting the shop live: they deploy from the client.
 
 ## Logs
 
