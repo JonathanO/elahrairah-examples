@@ -8,6 +8,14 @@ set -eu
 case $1 in
   web1)
     rm -f /var/www/html/*; cp /tmp/world/www/* /var/www/html/  # the main site (world/files/www)
+    mkdir -p /var/www/shop-holding; cp /tmp/world/shop-holding/* /var/www/shop-holding/
+    cat > /etc/nginx/sites-enabled/shop <<'CONF'
+server {
+    listen 80;
+    server_name shop.example;
+    root /var/www/shop-holding;
+}
+CONF
     # No logs kept here: the disk is tiny, and security want everything on the log box anyway.
     cat > /etc/rsyslog.conf <<'CONF'
 # web1 keeps no logs of its own: everything goes to the log box, over TCP.
